@@ -1,0 +1,189 @@
+/* BODY */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* CONTAINER */
+.container {
+  text-align: center;
+  color: #fff;
+}
+
+/* KADO */
+.gift {
+  font-size: 120px;
+  cursor: pointer;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* CARD → KOTAK SURAT */
+.card {
+  display: none;
+  position: relative;
+  background: #fffdf8;
+  color: #333;
+  padding: 44px 32px 64px;
+  border-radius: 14px;
+  max-width: 420px;
+  border: 2px solid #ffb6c1;
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.18),
+    inset 0 0 0 6px #fff;
+  animation: openLetter 1.2s ease forwards;
+  transform-origin: top center;
+}
+
+/* ANIMASI SURAT TERBUKA */
+@keyframes openLetter {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+  60% {
+    opacity: 1;
+    transform: scaleY(1.05);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+/* LIPATAN AMPL0P */
+.card::before {
+  content: "";
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 30px solid transparent;
+  border-right: 30px solid transparent;
+  border-bottom: 22px solid #ffb6c1;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  top: -17px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 26px solid transparent;
+  border-right: 26px solid transparent;
+  border-bottom: 17px solid #fffdf8;
+}
+
+/* PITA SURAT */
+.ribbon {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 82px;
+  height: 20px;
+  background: #ff6f91;
+  border-radius: 10px;
+  z-index: 3;
+}
+
+.ribbon::before,
+.ribbon::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  width: 14px;
+  height: 18px;
+  background: #ff6f91;
+}
+
+.ribbon::before {
+  left: 12px;
+  transform: skewX(-20deg);
+}
+
+.ribbon::after {
+  right: 12px;
+  transform: skewX(20deg);
+}
+
+/* JUDUL */
+h1 {
+  font-family: 'Pacifico', cursive;
+  color: #ff6f91;
+  margin: 4px 0;
+  font-size: 46px;
+}
+
+h2 {
+  font-family: 'Dancing Script', cursive;
+  color: #ff6f91;
+  margin: 6px 0 14px;
+  font-size: 34px;
+}
+
+/* ISI PESAN → DIKEMBALIKAN */
+.card p {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+/* BUTTON */
+button {
+  margin-top: 26px;
+  padding: 10px 28px;
+  border: none;
+  border-radius: 20px;
+  background: #ff6f91;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff3e6c;
+}
+
+/* BADGE SWEET SEVENTEEN */
+.badge {
+  position: absolute;
+  bottom: 100px;
+  right: 20px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 16px;
+  color: #ff6f91;
+  opacity: 0.85;
+}
+
+/* CONFETTI */
+.confetti {
+  position: fixed;
+  top: -10px;
+  width: 8px;
+  height: 8px;
+  opacity: 0.9;
+  animation: fall linear forwards;
+  z-index: 999;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}

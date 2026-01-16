@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>For You🎵</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #845ec2, #ff6f91);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .music-card {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      animation: fadeIn 1.2s ease;
+      max-width: 400px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+
+    audio {
+      width: 100%;
+      outline: none;
+    }
+
+    .note {
+      margin-top: 20px;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .music-icon {
+      font-size: 70px;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="music-card">
+    <div class="music-icon">🎶</div>
+    <h1>Selamat Ulang Tahun 🎂</h1>
+    <p>
+      Aku pilih lagu ini karena indah sama seperti kamu Semoga hidupmu juga indah selalu.
+    </p>
+
+    <!-- GANTI src DENGAN NAMA FILE LAGU KAMU -->
+    <audio controls autoplay>
+      <source src="heaven.mp3.mpeg" type="audio/mpeg">
+      Browser kamu tidak mendukung audio.
+    </audio>
+
+    <div class="note">
+      🎁 Terima kasih udah membuka kado ini
+    </div>
+  </div>
+
+</body>
+</html>
